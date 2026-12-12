@@ -1,0 +1,17 @@
+{
+  "id": "/",
+  "name": "Beyond",
+  "short_name": "Beyond",
+  "description": "Beyond, your AI assistant.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0c0d0f",
+  "theme_color": "#0c0d0f",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    { "src": "/Icons/Icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/Icons/Icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/Icons/Icon-Maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

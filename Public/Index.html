@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>Beyond</title>
+  <meta name="description" content="Beyond, your AI assistant.">
+  <meta name="theme-color" content="#0c0d0f">
+  <meta name="color-scheme" content="dark light">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Beyond">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="/Manifest.webmanifest">
+  <link rel="icon" href="/Icons/Logo.svg" type="image/svg+xml">
+  <link rel="icon" href="/Icons/Favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/Icons/Apple-Touch-Icon.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/Icons/Splash/Splash-1320x2868.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/Icons/Splash/Splash-1206x2622.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/Icons/Splash/Splash-1260x2736.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/Icons/Splash/Splash-1290x2796.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/Icons/Splash/Splash-1179x2556.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/Icons/Splash/Splash-1284x2778.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/Icons/Splash/Splash-1170x2532.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/Icons/Splash/Splash-1080x2340.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/Icons/Splash/Splash-1125x2436.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/Icons/Splash/Splash-1242x2688.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/Icons/Splash/Splash-828x1792.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/Icons/Splash/Splash-750x1334.png">
+  <link rel="stylesheet" href="/Styles/App.css">
+  <link rel="modulepreload" href="/Vendor/marked.js">
+  <script type="module" src="/Scripts/App.js"></script>
+</head>
+<body>
+  <div class="app" id="App">
+    <aside class="sidebar" id="Sidebar" aria-label="Conversations">
+      <div class="sidebar-head">
+        <div class="brand" id="SidebarBrand"></div>
+        <button class="icon-button" id="SidebarClose" type="button" aria-label="Close sidebar" data-icon="panel-left"></button>
+      </div>
+      <button class="new-chat" id="SidebarNew" type="button"><span data-icon="square-pen"></span><span>New chat</span></button>
+      <div class="sidebar-label">Recent</div>
+      <nav class="history" id="History"></nav>
+      <div class="sidebar-foot">
+        <button class="sidebar-item" id="SidebarSettings" type="button"><span data-icon="settings"></span><span>Settings</span></button>
+      </div>
+    </aside>
+    <div class="scrim" id="Scrim"></div>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-button" id="MenuButton" type="button" aria-label="Open conversations" data-icon="menu"></button>
+        <button class="model-button" id="ModelButton" type="button" aria-haspopup="listbox" aria-expanded="false">
+          <span class="model-brand">Beyond</span>
+          <span class="model-current" id="ModelCurrent"></span>
+          <span class="model-chevron" data-icon="chevron-down"></span>
+        </button>
+        <button class="icon-button" id="TopNew" type="button" aria-label="New chat" data-icon="square-pen"></button>
+      </header>
+
+      <div class="banner" id="Banner" hidden></div>
+
+      <section class="thread" id="Thread">
+        <div class="welcome" id="Welcome">
+          <div class="welcome-inner">
+            <h1 class="greeting"><span class="gradient-text">Hello,</span> how can I help?</h1>
+            <div class="suggestions" id="Suggestions"></div>
+          </div>
+        </div>
+        <div class="messages" id="Messages" aria-live="polite"></div>
+      </section>
+
+      <div class="dock">
+        <button class="scroll-bottom" id="ScrollBottom" type="button" aria-label="Scroll to bottom" data-icon="arrow-down" hidden></button>
+        <form class="composer" id="Composer" autocomplete="off">
+          <div class="camera" id="Camera" hidden>
+            <video class="camera-video" id="CameraVideo" playsinline muted autoplay></video>
+            <div class="camera-flash" id="CameraFlash"></div>
+            <div class="camera-message" id="CameraMessage" hidden>
+              <span data-icon="camera-off"></span>
+              <p id="CameraMessageText">Camera access is unavailable.</p>
+              <div class="camera-fallback">
+                <button class="chip-button" id="CameraNative" type="button"><span data-icon="camera"></span><span>Open camera</span></button>
+                <button class="chip-button" id="CameraLibrary" type="button"><span data-icon="images"></span><span>Choose photo</span></button>
+              </div>
+            </div>
+            <div class="camera-controls">
+              <button class="camera-button" id="CameraClose" type="button" aria-label="Close camera" data-icon="x"></button>
+              <button class="camera-button" id="CameraGallery" type="button" aria-label="Choose from photos" data-icon="images"></button>
+              <button class="shutter" id="CameraShutter" type="button" aria-label="Take photo"><span></span></button>
+              <button class="camera-button" id="CameraFlip" type="button" aria-label="Switch camera" data-icon="switch-camera"></button>
+              <span class="camera-spacer"></span>
+            </div>
+          </div>
+          <div class="attachments" id="Attachments" hidden></div>
+          <p class="composer-hint" id="ComposerHint" hidden></p>
+          <textarea class="input" id="Input" rows="1" placeholder="Ask Beyond" enterkeyhint="send" aria-label="Message"></textarea>
+          <div class="toolbar">
+            <div class="tool-group">
+              <button class="tool" id="PlusButton" type="button" aria-label="Add attachment" aria-haspopup="menu" aria-expanded="false" data-icon="plus"></button>
+              <button class="tool" id="CameraButton" type="button" aria-label="Take a photo" data-icon="camera"></button>
+              <button class="tool" id="ImageButton" type="button" aria-label="Upload image" data-icon="image"></button>
+            </div>
+            <button class="send" id="SendButton" type="submit" aria-label="Send" disabled data-icon="arrow-up"></button>
+          </div>
+          <div class="menu attach-menu" id="AttachMenu" role="menu" hidden>
+            <button class="menu-item" type="button" role="menuitem" data-action="camera"><span data-icon="camera"></span><span>Camera</span></button>
+            <button class="menu-item" type="button" role="menuitem" data-action="photos"><span data-icon="images"></span><span>Photos</span></button>
+            <button class="menu-item" type="button" role="menuitem" data-action="files"><span data-icon="paperclip"></span><span>Files</span></button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <div class="menu model-menu" id="ModelMenu" role="listbox" hidden></div>
+  <div class="menu item-menu" id="ItemMenu" role="menu" hidden>
+    <button class="menu-item" type="button" role="menuitem" data-action="rename"><span data-icon="pencil"></span><span>Rename</span></button>
+    <button class="menu-item danger" type="button" role="menuitem" data-action="delete"><span data-icon="trash-2"></span><span>Delete</span></button>
+  </div>
+
+  <dialog class="sheet" id="Settings" aria-labelledby="SettingsTitle">
+    <div class="sheet-head">
+      <h2 id="SettingsTitle">Settings</h2>
+      <button class="icon-button" id="SettingsClose" type="button" aria-label="Close settings" data-icon="x"></button>
+    </div>
+    <div class="sheet-body">
+      <section class="group">
+        <h3>Connection</h3>
+        <div class="row">
+          <div class="row-main">
+            <span class="status-dot" id="StatusDot"></span>
+            <div>
+              <div class="row-title" id="StatusTitle">Checking</div>
+              <div class="row-sub" id="StatusDetail"></div>
+            </div>
+          </div>
+          <button class="text-button" id="StatusRefresh" type="button">Check</button>
+        </div>
+      </section>
+      <section class="group">
+        <h3>Models</h3>
+        <div class="row">
+          <div class="row-main"><span class="row-icon" data-icon="message-square"></span><div><div class="row-title">Chat model</div><div class="row-sub" id="ChatModelInfo"></div></div></div>
+        </div>
+        <div class="row">
+          <div class="row-main"><span class="row-icon" data-icon="image"></span><div><div class="row-title">Vision model</div><div class="row-sub" id="VisionModelInfo"></div></div></div>
+        </div>
+        <div class="row">
+          <div class="row-main"><span class="row-icon" data-icon="zap"></span><div><div class="row-title">Selected on this device</div><div class="row-sub" id="SelectedModelInfo"></div></div></div>
+        </div>
+      </section>
+      <section class="group">
+        <h3>Appearance</h3>
+        <div class="segmented" id="ThemeControl" role="radiogroup" aria-label="Theme">
+          <button type="button" role="radio" data-theme-value="system"><span data-icon="monitor"></span><span>System</span></button>
+          <button type="button" role="radio" data-theme-value="dark"><span data-icon="moon"></span><span>Dark</span></button>
+          <button type="button" role="radio" data-theme-value="light"><span data-icon="sun"></span><span>Light</span></button>
+        </div>
+      </section>
+      <section class="group">
+        <h3>Data</h3>
+        <div class="row">
+          <div class="row-main"><span class="row-icon" data-icon="message-square"></span><div><div class="row-title">Conversations</div><div class="row-sub" id="StorageInfo"></div></div></div>
+          <button class="text-button danger" id="ClearHistory" type="button">Clear all</button>
+        </div>
+      </section>
+      <section class="group">
+        <h3>About</h3>
+        <div class="row">
+          <div class="row-main"><span class="row-icon" data-icon="info"></span><div><div class="row-title">Beyond <span id="AppVersion"></span></div><div class="row-sub">AI inference by Groq. Conversations are stored on this device only.</div></div></div>
+        </div>
+        <div class="row" id="InstallRow">
+          <div class="row-main"><span class="row-icon" data-icon="download"></span><div><div class="row-title" id="InstallTitle">Install</div><div class="row-sub" id="InstallDetail"></div></div></div>
+        </div>
+      </section>
+    </div>
+  </dialog>
+
+  <dialog class="confirm" id="Confirm">
+    <h2 id="ConfirmTitle"></h2>
+    <p id="ConfirmText"></p>
+    <div class="confirm-actions">
+      <button class="text-button" id="ConfirmCancel" type="button">Cancel</button>
+      <button class="filled-button danger" id="ConfirmOk" type="button">Delete</button>
+    </div>
+  </dialog>
+
+  <dialog class="viewer" id="Viewer">
+    <img id="ViewerImage" alt="">
+    <button class="icon-button viewer-close" id="ViewerClose" type="button" aria-label="Close image" data-icon="x"></button>
+  </dialog>
+
+  <div class="toast" id="Toast" role="status" hidden></div>
+
+  <input id="CaptureInput" type="file" accept="image/*" capture="environment" hidden>
+  <input id="PhotoInput" type="file" accept="image/*" multiple hidden>
+  <input id="FileInput" type="file" multiple hidden accept="image/*,text/*,.txt,.md,.markdown,.csv,.tsv,.json,.jsonl,.xml,.yaml,.yml,.toml,.ini,.log,.js,.mjs,.cjs,.ts,.tsx,.jsx,.py,.rb,.php,.java,.kt,.swift,.c,.h,.cpp,.hpp,.cc,.cs,.go,.rs,.lua,.luau,.sh,.ps1,.bat,.sql,.html,.htm,.css,.scss,.vue,.svelte,.r,.dart,.scala,.pl,.tex">
+</body>
+</html>

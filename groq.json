@@ -1,0 +1,52 @@
+{
+  "provider": "groq",
+  "baseUrl": "https://api.groq.com/openai/v1",
+  "apiKey": "",
+  "models": {
+    "chat": "openai/gpt-oss-120b",
+    "vision": "qwen/qwen3.8-27b",
+    "title": "openai/gpt-oss-20b"
+  },
+  "available": [
+    {
+      "id": "openai/gpt-oss-120b",
+      "label": "GPT-OSS 120B",
+      "description": "Deep reasoning for complex questions",
+      "vision": false,
+      "contextWindow": 131072,
+      "maxOutputTokens": 65536,
+      "params": {
+        "reasoning_effort": "medium"
+      }
+    },
+    {
+      "id": "openai/gpt-oss-20b",
+      "label": "GPT-OSS 20B",
+      "description": "Fast answers for everyday tasks",
+      "vision": false,
+      "contextWindow": 131072,
+      "maxOutputTokens": 65536,
+      "params": {
+        "reasoning_effort": "low"
+      }
+    },
+    {
+      "id": "qwen/qwen3.8-27b",
+      "label": "Qwen 3.8 27B",
+      "description": "Understands images and text",
+      "vision": true,
+      "maxImages": 3,
+      "imageTokens": 2048,
+      "contextWindow": 131072,
+      "maxOutputTokens": 16384,
+      "params": {
+        "reasoning_format": "parsed"
+      }
+    }
+  ],
+  "generation": {
+    "maxTokens": 8192,
+    "temperature": 0.7
+  },
+  "systemPrompt": "You are Beyond, a helpful, precise and friendly AI assistant. Answer clearly and concisely, use Markdown for structure when it helps, and use fenced code blocks with a language tag for code. When the user shares images, describe and reason about what is actually visible. Today's date is {date}."
+}

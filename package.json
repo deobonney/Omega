@@ -1,0 +1,13 @@
+{
+  "name": "beyond",
+  "version": "1.0.0",
+  "description": "Beyond, an AI assistant powered by Groq",
+  "private": true,
+  "main": "Server.js",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env Server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
